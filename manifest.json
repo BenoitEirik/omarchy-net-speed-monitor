@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "benoiteirik.net-speed-monitor",
   "name": "Net Speed Monitor",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "Benoit Eirik",
   "license": "MIT",
   "description": "Live download and upload speed in the bar, with a fixed-width readout and a click-to-open settings card",
@@ -50,7 +50,7 @@
         "type": "boolean",
         "label": "Bold rates",
         "defaultValue": false,
-        "description": "Draw rate values and units in bold. Arrows stay regular, and the value slots are re-measured in bold so the widget width still does not depend on the rates."
+        "description": "Draw the whole readout — values, units and direction arrows — in bold. The arrow and value slots are re-measured in bold so the widget width still does not depend on the rates."
       },
       {
         "key": "refreshMs",

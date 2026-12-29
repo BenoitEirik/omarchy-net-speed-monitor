@@ -153,6 +153,7 @@ BarWidget {
     id: downArrowMetrics
     font.family: root.fontFamily
     font.pixelSize: root.readoutFontSize
+    font.bold: root.bold
     text: "↓"
   }
 
@@ -160,6 +161,7 @@ BarWidget {
     id: upArrowMetrics
     font.family: root.fontFamily
     font.pixelSize: root.readoutFontSize
+    font.bold: root.bold
     text: "↑"
   }
 
@@ -239,6 +241,7 @@ BarWidget {
               color: root.foreground
               font.family: root.fontFamily
               font.pixelSize: root.readoutFontSize
+              font.bold: root.bold
               renderType: Text.NativeRendering
               horizontalAlignment: Text.AlignHCenter
               verticalAlignment: Text.AlignVCenter
@@ -291,6 +294,7 @@ BarWidget {
               color: root.foreground
               font.family: root.fontFamily
               font.pixelSize: root.readoutFontSize
+              font.bold: root.bold
               renderType: Text.NativeRendering
               horizontalAlignment: Text.AlignHCenter
               verticalAlignment: Text.AlignVCenter

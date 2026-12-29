@@ -10,7 +10,7 @@ A bar widget for Omarchy that shows download first and upload second, keeping bo
 - Horizontal (default) or vertical layout, chosen from the settings card.
 - Bits per second (`Kb/s`, `Mb/s`, …) or bytes per second (`KB/s`, `MB/s`, …). The smallest displayed unit is always `Kb/s` or `KB/s`.
 - 0 to 3 decimal places, using Omarchy’s language for the decimal separator and digits.
-- Optional **bold** rates: values and units turn bold while the arrows stay regular.
+- Optional **bold** rates: values, units and direction arrows turn bold together.
 - Refresh every 0.5, 1, 2 or 5 seconds.
 - **Fixed width**: every value and arrow has a reserved slot sized for the widest possible string with the current settings. The widget width never depends on the displayed rates.
 - One click opens the settings; changes apply immediately and are saved to `shell.json`.
