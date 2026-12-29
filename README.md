@@ -32,11 +32,13 @@ Requires an Omarchy installation with third-party shell plugin support.
 omarchy plugin add https://github.com/BenoitEirik/omarchy-net-speed-monitor --enable
 ```
 
-The widget is placed in the right section of the bar by default. To move it later:
+The widget is placed in the right section of the bar by default. To move it to another section later — for example, the left section:
 
 ```bash
-omarchy bar put benoiteirik.net-speed-monitor --section right
+omarchy bar move benoiteirik.net-speed-monitor --section left
 ```
+
+Replace `left` with the section you want.
 
 To update the plugin:
 
