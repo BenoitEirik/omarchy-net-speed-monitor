@@ -25,6 +25,7 @@ BarWidget {
   readonly property string unit: Model.normalizeUnit(setting("unit", "bits"))
   readonly property int decimals: Model.normalizeDecimals(setting("decimals", 1))
   readonly property string layoutMode: Model.normalizeLayout(setting("layout", "horizontal"))
+  readonly property bool bold: Model.normalizeBold(setting("bold", false))
 
   property bool settingsOpen: false
 
@@ -162,10 +163,13 @@ BarWidget {
     text: "↑"
   }
 
+  // The probe follows the current weight, so bold digits get the wider slot
+  // they need instead of spilling out of the one measured for regular text.
   TextMetrics {
     id: valueProbeMetrics
     font.family: root.fontFamily
     font.pixelSize: root.readoutFontSize
+    font.bold: root.bold
     text: root.valueProbeText
   }
 
@@ -249,6 +253,7 @@ BarWidget {
               color: root.foreground
               font.family: root.fontFamily
               font.pixelSize: root.readoutFontSize
+              font.bold: root.bold
               font.features: ({ "tnum": 1 })
               renderType: Text.NativeRendering
               horizontalAlignment: Text.AlignRight
@@ -300,6 +305,7 @@ BarWidget {
               color: root.foreground
               font.family: root.fontFamily
               font.pixelSize: root.readoutFontSize
+              font.bold: root.bold
               font.features: ({ "tnum": 1 })
               renderType: Text.NativeRendering
               horizontalAlignment: Text.AlignRight
@@ -320,8 +326,10 @@ BarWidget {
     refreshMs: root.refreshMs
     unit: root.unit
     decimals: root.decimals
+    bold: root.bold
 
     onLayoutRequested: function(value) { root.persist({ layout: value }) }
+    onBoldRequested: function(value) { root.persist({ bold: value }) }
     onRefreshRequested: function(value) { root.persist({ refreshMs: value }) }
     onUnitRequested: function(value) { root.persist({ unit: value }) }
     onDecimalsRequested: function(value) { root.persist({ decimals: value }) }

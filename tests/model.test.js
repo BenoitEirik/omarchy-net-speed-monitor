@@ -21,6 +21,11 @@ test("settings normalize to the offered choices", () => {
   assert.equal(Model.normalizeDecimals("x"), 1)
   assert.equal(Model.normalizeLayout("vertical"), "vertical")
   assert.equal(Model.normalizeLayout("diagonal"), "horizontal")
+  assert.equal(Model.normalizeBold(undefined), false)
+  assert.equal(Model.normalizeBold("false"), false)
+  assert.equal(Model.normalizeBold(true), true)
+  assert.equal(Model.normalizeBold("true"), true)
+  assert.equal(Model.normalizeBold(1), true)
 })
 
 test("collector output is parsed strictly", () => {

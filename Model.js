@@ -35,6 +35,10 @@ function normalizeLayout(value) {
   return String(value) === "vertical" ? "vertical" : "horizontal"
 }
 
+function normalizeBold(value) {
+  return value === true || value === 1 || value === "true" || value === "1"
+}
+
 // Collector line: "<interface|-> <rx_bytes> <tx_bytes> <uptime_seconds>".
 // Every field is checked; anything unexpected drops the whole sample.
 function parseSample(raw) {
@@ -153,6 +157,7 @@ if (typeof module !== "undefined") {
     normalizeUnit: normalizeUnit,
     normalizeDecimals: normalizeDecimals,
     normalizeLayout: normalizeLayout,
+    normalizeBold: normalizeBold,
     parseSample: parseSample,
     computeRates: computeRates,
     formatRate: formatRate,

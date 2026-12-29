@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "benoiteirik.net-speed-monitor",
   "name": "Net Speed Monitor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Benoit Eirik",
   "license": "MIT",
   "description": "Live download and upload speed in the bar, with a fixed-width readout and a click-to-open settings card",
@@ -14,7 +14,7 @@
   },
   "barWidget": {
     "displayName": "Net Speed Monitor",
-    "description": "Shows download then upload in fixed slots so changing rates never move the readout. Click for layout, refresh interval, bits or bytes, and decimal places.",
+    "description": "Shows download then upload in fixed slots so changing rates never move the readout. Click for layout, rate weight, refresh interval, bits or bytes, and decimal places.",
     "category": "Network",
     "aliases": [
       "network",
@@ -28,6 +28,7 @@
     "defaultSection": "right",
     "defaults": {
       "layout": "horizontal",
+      "bold": false,
       "refreshMs": 1000,
       "unit": "bits",
       "decimals": 1
@@ -43,6 +44,13 @@
         ],
         "defaultValue": "horizontal",
         "description": "Horizontal puts download on the left and upload on the right. Vertical stacks download above upload. A vertical bar always uses its compact glyph."
+      },
+      {
+        "key": "bold",
+        "type": "boolean",
+        "label": "Bold rates",
+        "defaultValue": false,
+        "description": "Draw rate values and units in bold. Arrows stay regular, and the value slots are re-measured in bold so the widget width still does not depend on the rates."
       },
       {
         "key": "refreshMs",

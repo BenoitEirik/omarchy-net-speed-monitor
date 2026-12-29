@@ -14,8 +14,10 @@ PopupCard {
   property int refreshMs: 1000
   property string unit: "bits"
   property int decimals: 1
+  property bool bold: false
 
   signal layoutRequested(string value)
+  signal boldRequested(bool value)
   signal refreshRequested(int value)
   signal unitRequested(string value)
   signal decimalsRequested(int value)
@@ -83,6 +85,32 @@ PopupCard {
         background: "transparent"
         accent: Commons.Color.accent
         onChanged: function(value) { root.layoutRequested(String(value)) }
+      }
+    }
+
+    Column {
+      width: parent.width
+      spacing: Style.space(4)
+
+      Text {
+        textFormat: Text.PlainText
+        text: strings.t("settings.weight")
+        color: root.mutedColor
+        font.family: Style.font.family
+        font.pixelSize: Style.font.caption
+        font.bold: true
+      }
+
+      ButtonGroup {
+        options: [
+          { value: "false", label: strings.t("weight.regular") },
+          { value: "true", label: strings.t("weight.bold") }
+        ]
+        value: root.bold ? "true" : "false"
+        foreground: root.textColor
+        background: "transparent"
+        accent: Commons.Color.accent
+        onChanged: function(value) { root.boldRequested(String(value) === "true") }
       }
     }
 
