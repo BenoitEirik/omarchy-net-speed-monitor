@@ -56,7 +56,7 @@ omarchy restart shell
 - The layout setting controls the readout on a horizontal (top or bottom) bar.
 - On a vertical (left or right) bar, 28 px cannot fit both values, so the widget shows a speedometer glyph instead. Clicking the glyph still opens the settings.
 
-The width is reserved once per configuration: when the layout, unit, decimals, weight, font or language changes. It is not recalculated as the rates move, so neither direction shifts when the other one changes.
+The widget width is recalculated only when the layout, unit, decimals, weight, font or language changes. It never changes with the displayed rates, so neither direction shifts when the other one changes.
 
 ### Units
 
@@ -122,10 +122,6 @@ omarchy agent look plugin .
 The Node tests cover settings, sample parsing, rate calculation, unit thresholds, rounding and the widest-string width probe. The Python tests run the collector against a fake `ip` command and a fake sysfs.
 
 Commit messages follow Conventional Commits, for example `feat: …`, `fix: …`, `docs: …` and `test: …`. README and commit messages are kept in English.
-
-## Credits
-
-Inspired by the classic Net Speed Monitor for Windows by Florian Gilles.
 
 ## License
 
