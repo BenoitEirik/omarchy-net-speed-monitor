@@ -60,7 +60,7 @@ A rate below 1,000 bits/s is therefore shown as a fraction of `Kb/s` (for exampl
 | Setting | Values | Default |
 | --- | --- | --- |
 | Layout | Horizontal, Vertical | Horizontal |
-| Rate weight | Normal, Bold | Normal |
+| Bold rates | Off, On | Off |
 | Refresh | 0.5 s, 1 s, 2 s, 5 s | 1 s |
 | Unit | `Kb/s`, `KB/s` | `Kb/s` |
 | Decimals | 0, 1, 2, 3 | 1 |
