@@ -12,7 +12,7 @@ import "Model.js" as Model
 // a changing rate never moves the other reading or resizes the widget.
 BarWidget {
   id: root
-  moduleName: "benoiteirik.net-speed-monitor"
+  moduleName: "io.github.benoiteirik.net-speed-monitor"
 
   Commons.Translations {
     id: strings

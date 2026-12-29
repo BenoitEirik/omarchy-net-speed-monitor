@@ -35,7 +35,7 @@ omarchy plugin add https://github.com/BenoitEirik/omarchy-net-speed-monitor --en
 The widget is placed in the right section of the bar by default. To move it to another section later — for example, the left section:
 
 ```bash
-omarchy bar move benoiteirik.net-speed-monitor --section left
+omarchy bar move io.github.benoiteirik.net-speed-monitor --section left
 ```
 
 Replace `left` with the section you want.
@@ -43,14 +43,14 @@ Replace `left` with the section you want.
 To update the plugin:
 
 ```bash
-omarchy plugin update benoiteirik.net-speed-monitor
+omarchy plugin update io.github.benoiteirik.net-speed-monitor
 omarchy restart shell
 ```
 
 ## Uninstall
 
 ```bash
-omarchy plugin remove benoiteirik.net-speed-monitor
+omarchy plugin remove io.github.benoiteirik.net-speed-monitor
 ```
 
 ## Display and layouts
@@ -107,9 +107,9 @@ The widget divides the difference between two samples by the elapsed time. A cha
 git clone https://github.com/BenoitEirik/omarchy-net-speed-monitor.git \
   ~/Projects/omarchy-net-speed-monitor
 ln -s ~/Projects/omarchy-net-speed-monitor \
-  ~/.config/omarchy/plugins/benoiteirik.net-speed-monitor
-omarchy plugin enable benoiteirik.net-speed-monitor
-omarchy bar put benoiteirik.net-speed-monitor --section right
+  ~/.config/omarchy/plugins/io.github.benoiteirik.net-speed-monitor
+omarchy plugin enable io.github.benoiteirik.net-speed-monitor
+omarchy bar put io.github.benoiteirik.net-speed-monitor --section right
 ```
 
 The project folder is itself a valid plugin (`omarchy plugin validate .`).
