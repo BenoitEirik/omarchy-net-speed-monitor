@@ -47,6 +47,12 @@ omarchy plugin update benoiteirik.net-speed-monitor
 omarchy restart shell
 ```
 
+## Uninstall
+
+```bash
+omarchy plugin remove benoiteirik.net-speed-monitor
+```
+
 ## Display and layouts
 
 ```text
