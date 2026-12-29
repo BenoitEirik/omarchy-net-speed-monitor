@@ -1,0 +1,12 @@
+{
+  "tooltip": "Net Speed Monitor — cliquer pour les réglages",
+  "title": "Net Speed Monitor",
+  "settings.layout": "Disposition",
+  "layout.horizontal": "Horizontal",
+  "layout.vertical": "Vertical",
+  "settings.refresh": "Actualisation",
+  "settings.unit": "Unité",
+  "unit.bits": "Kb/s",
+  "unit.bytes": "KB/s",
+  "settings.decimals": "Décimales"
+}

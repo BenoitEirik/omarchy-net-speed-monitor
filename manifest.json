@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "benoiteirik.net-speed-monitor",
+  "name": "Net Speed Monitor",
+  "version": "1.0.0",
+  "author": "Benoit Eirik",
+  "license": "MIT",
+  "description": "Live download and upload speed in the bar, with a fixed-width readout and a click-to-open settings card",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Net Speed Monitor",
+    "description": "Shows download then upload in fixed slots so changing rates never move the readout. Click for layout, refresh interval, bits or bytes, and decimal places.",
+    "category": "Network",
+    "aliases": [
+      "network",
+      "speed",
+      "bandwidth",
+      "download",
+      "upload",
+      "net-speed"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "layout": "horizontal",
+      "refreshMs": 1000,
+      "unit": "bits",
+      "decimals": 1
+    },
+    "schema": [
+      {
+        "key": "layout",
+        "type": "enum",
+        "label": "Layout",
+        "options": [
+          "horizontal",
+          "vertical"
+        ],
+        "defaultValue": "horizontal",
+        "description": "Horizontal puts download on the left and upload on the right. Vertical stacks download above upload. A vertical bar always uses its compact glyph."
+      },
+      {
+        "key": "refreshMs",
+        "type": "integer",
+        "label": "Refresh interval (ms)",
+        "min": 500,
+        "max": 5000,
+        "step": 500,
+        "defaultValue": 1000,
+        "description": "How often the counters are sampled: 0.5, 1, 2 or 5 seconds."
+      },
+      {
+        "key": "unit",
+        "type": "enum",
+        "label": "Unit",
+        "options": [
+          "bits",
+          "bytes"
+        ],
+        "defaultValue": "bits",
+        "description": "bits shows Kb/s, Mb/s and so on (base 1000). bytes shows KB/s, MB/s and so on (base 1024). The smallest displayed unit is Kb/s or KB/s."
+      },
+      {
+        "key": "decimals",
+        "type": "integer",
+        "label": "Decimal places",
+        "min": 0,
+        "max": 3,
+        "step": 1,
+        "defaultValue": 1,
+        "description": "Digits after the decimal separator, from 0 to 3."
+      }
+    ]
+  }
+}

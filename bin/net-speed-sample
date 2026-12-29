@@ -1,0 +1,47 @@
+#!/bin/sh
+# One traffic sample for Net Speed Monitor.
+#
+# Prints one line: "<interface|-> <rx_bytes> <tx_bytes> <uptime_seconds>"
+# The interface is the one the kernel routes 1.1.1.1 through: the physical
+# link normally, or the VPN tunnel when it carries the default route. Looking
+# up a route sends no packets. Counters come from sysfs, so no root is needed.
+#
+# SYSFS and UPTIME_FILE can be overridden for the tests; nothing else should
+# set them.
+
+LC_ALL=C
+export LC_ALL
+
+SYSFS="${NET_SPEED_SYSFS:-/sys/class/net}"
+UPTIME_FILE="${NET_SPEED_UPTIME_FILE:-/proc/uptime}"
+
+uptime=""
+IFS=' ' read -r uptime _ < "$UPTIME_FILE" 2>/dev/null || uptime=""
+case "$uptime" in
+  ''|*[!0-9.]*) uptime="0" ;;
+esac
+
+unavailable() {
+  printf -- '- 0 0 %s\n' "$uptime"
+  exit 0
+}
+
+command -v ip >/dev/null 2>&1 || unavailable
+iface=$(ip route get 1.1.1.1 2>/dev/null | awk '{
+  for (i = 1; i < NF; i++) {
+    if ($i == "dev") { print $(i + 1); exit }
+  }
+}')
+
+# Linux interface names use these characters. Refuse anything else before
+# using the name as a path component.
+case "$iface" in
+  ''|*[!A-Za-z0-9_.:@-]*) unavailable ;;
+esac
+
+rx=$(cat "$SYSFS/$iface/statistics/rx_bytes" 2>/dev/null) || rx=""
+tx=$(cat "$SYSFS/$iface/statistics/tx_bytes" 2>/dev/null) || tx=""
+case "$rx" in ''|*[!0-9]*) unavailable ;; esac
+case "$tx" in ''|*[!0-9]*) unavailable ;; esac
+
+printf '%s %s %s %s\n' "$iface" "$rx" "$tx" "$uptime"
