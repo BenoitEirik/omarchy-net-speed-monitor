@@ -35,6 +35,10 @@ function normalizeLayout(value) {
   return String(value) === "vertical" ? "vertical" : "horizontal"
 }
 
+function normalizeMarker(value) {
+  return String(value) === "letters" ? "letters" : "arrows"
+}
+
 function normalizeBold(value) {
   return value === true || value === 1 || value === "true" || value === "1"
 }
@@ -157,6 +161,7 @@ if (typeof module !== "undefined") {
     normalizeUnit: normalizeUnit,
     normalizeDecimals: normalizeDecimals,
     normalizeLayout: normalizeLayout,
+    normalizeMarker: normalizeMarker,
     normalizeBold: normalizeBold,
     parseSample: parseSample,
     computeRates: computeRates,

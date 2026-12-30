@@ -27,6 +27,7 @@ BarWidget {
   readonly property string unit: Model.normalizeUnit(setting("unit", "bits"))
   readonly property int decimals: Model.normalizeDecimals(setting("decimals", 1))
   readonly property string layoutMode: Model.normalizeLayout(setting("layout", "horizontal"))
+  readonly property string markerMode: Model.normalizeMarker(setting("marker", "arrows"))
   readonly property bool bold: Model.normalizeBold(setting("bold", false))
 
   property bool settingsOpen: false
@@ -151,12 +152,15 @@ BarWidget {
     return Model.widthProbe(root.unit, root.decimals, root.localeNumber)
   }
 
+  readonly property string downMarker: root.markerMode === "letters" ? "D:" : "↓"
+  readonly property string upMarker: root.markerMode === "letters" ? "U:" : "↑"
+
   TextMetrics {
     id: downArrowMetrics
     font.family: root.fontFamily
     font.pixelSize: root.readoutFontSize
     font.bold: root.bold
-    text: "↓"
+    text: root.downMarker
   }
 
   TextMetrics {
@@ -164,7 +168,7 @@ BarWidget {
     font.family: root.fontFamily
     font.pixelSize: root.readoutFontSize
     font.bold: root.bold
-    text: "↑"
+    text: root.upMarker
   }
 
   // The probe follows the current weight, so bold digits get the wider slot
@@ -223,8 +227,8 @@ BarWidget {
 
         Repeater {
           model: [
-            { glyph: "↓", value: root.rxText, groupX: 0 },
-            { glyph: "↑", value: root.txText, groupX: root.groupWidth + root.betweenGap }
+            { glyph: root.downMarker, value: root.rxText, groupX: 0 },
+            { glyph: root.upMarker, value: root.txText, groupX: root.groupWidth + root.betweenGap }
           ]
 
           delegate: Item {
@@ -276,8 +280,8 @@ BarWidget {
 
         Repeater {
           model: [
-            { glyph: "↑", value: root.txText, rowY: root.rowPadding },
-            { glyph: "↓", value: root.rxText, rowY: root.rowPadding + root.rowHeight }
+            { glyph: root.upMarker, value: root.txText, rowY: root.rowPadding },
+            { glyph: root.downMarker, value: root.rxText, rowY: root.rowPadding + root.rowHeight }
           ]
 
           delegate: Item {
@@ -329,12 +333,14 @@ BarWidget {
     id: settingsPopup
     host: root
     layoutMode: root.layoutMode
+    markerMode: root.markerMode
     refreshMs: root.refreshMs
     unit: root.unit
     decimals: root.decimals
     bold: root.bold
 
     onLayoutRequested: function(value) { root.persist({ layout: value }) }
+    onMarkerRequested: function(value) { root.persist({ marker: value }) }
     onBoldRequested: function(value) { root.persist({ bold: value }) }
     onRefreshRequested: function(value) { root.persist({ refreshMs: value }) }
     onUnitRequested: function(value) { root.persist({ unit: value }) }

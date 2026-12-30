@@ -11,12 +11,14 @@ PopupCard {
 
   property var host: null
   property string layoutMode: "horizontal"
+  property string markerMode: "arrows"
   property int refreshMs: 1000
   property string unit: "bits"
   property int decimals: 1
   property bool bold: false
 
   signal layoutRequested(string value)
+  signal markerRequested(string value)
   signal boldRequested(bool value)
   signal refreshRequested(int value)
   signal unitRequested(string value)
@@ -85,6 +87,32 @@ PopupCard {
         background: "transparent"
         accent: Commons.Color.accent
         onChanged: function(value) { root.layoutRequested(String(value)) }
+      }
+    }
+
+    Column {
+      width: parent.width
+      spacing: Style.space(4)
+
+      Text {
+        textFormat: Text.PlainText
+        text: strings.t("settings.markers")
+        color: root.mutedColor
+        font.family: Style.font.family
+        font.pixelSize: Style.font.caption
+        font.bold: true
+      }
+
+      ButtonGroup {
+        options: [
+          { value: "arrows", label: strings.t("markers.arrows") },
+          { value: "letters", label: strings.t("markers.letters") }
+        ]
+        value: root.markerMode
+        foreground: root.textColor
+        background: "transparent"
+        accent: Commons.Color.accent
+        onChanged: function(value) { root.markerRequested(String(value)) }
       }
     }
 

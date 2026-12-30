@@ -14,9 +14,10 @@ The horizontal preview uses the default settings. The vertical preview uses the 
 
 ## Features
 
-- Download on the left and upload on the right in the horizontal layout; upload above download in the vertical layout, as in Net Speed Monitor.
+- Download on the left and upload on the right in the horizontal layout; upload above download in the vertical layout.
 - Horizontal layout by default, vertical layout available in the settings card.
-- Optional bold rates: values, units and direction arrows turn bold together.
+- Optional bold rates: values, units and direction markers turn bold together.
+- Direction markers: arrows (`↓`/`↑`) or letters (`D:`/`U:`).
 - **Fixed width**: every arrow and value has a reserved slot, measured from the widest possible string for the current font, weight, language and settings. The width never depends on the displayed rates.
 - Units in bits per second (`Kb/s`, `Mb/s`, …) or bytes per second (`KB/s`, `MB/s`, …). The smallest displayed unit is always `Kb/s` or `KB/s`.
 - 0 to 3 decimal places, written with the current Omarchy language.
@@ -60,11 +61,12 @@ omarchy plugin remove io.github.benoiteirik.net-speed-monitor
 ```
 
 - In the **horizontal** layout, download is on the left and upload is on the right.
-- In the **vertical** layout, upload is above and download is below, as in Net Speed Monitor.
+- In the **vertical** layout, upload is above and download is below.
+- With **Direction markers** set to `U: / D:`, the horizontal readout becomes `D: 12.4 Mb/s   U: 1.2 Mb/s`; the vertical layout puts `U:` above `D:`.
 - The layout setting controls the readout on a horizontal (top or bottom) bar.
 - On a vertical (left or right) bar, 28 px cannot fit both values, so the widget shows a speedometer glyph instead. Clicking the glyph still opens the settings.
 
-The widget width is recalculated only when the layout, unit, decimals, weight, font or language changes. It never changes with the displayed rates, so neither direction shifts when the other one changes.
+The widget width is recalculated only when the layout, unit, decimals, weight, markers, font or language changes. It never changes with the displayed rates, so neither direction shifts when the other one changes.
 
 ### Units
 
@@ -80,12 +82,13 @@ A rate below 1,000 bits/s is shown as a fraction of `Kb/s` (for example `0.50 Kb
 | Setting | Values | Default |
 | --- | --- | --- |
 | Layout | Horizontal, Vertical | Horizontal |
+| Direction markers | `↓ / ↑`, `U: / D:` | `↓ / ↑` |
 | Bold rates | Off, On | Off |
 | Refresh interval | 0.5 s, 1 s, 2 s, 5 s | 1 s |
 | Unit | `Kb/s`, `KB/s` | `Kb/s` |
 | Decimals | 0, 1, 2, 3 | 1 |
 
-Settings are stored in the widget’s entry in `~/.config/omarchy/shell.json`. Changing the refresh interval starts a fresh reference sample; the first rate after the change is measured over the new interval. Layout, bold, unit and decimals update the display immediately. Clicking elsewhere closes the settings card.
+Settings are stored in the widget’s entry in `~/.config/omarchy/shell.json`. Changing the refresh interval starts a fresh reference sample; the first rate after the change is measured over the new interval. Layout, direction markers, bold, unit and decimals update the display immediately. Clicking elsewhere closes the settings card.
 
 ## How the speed is measured
 
