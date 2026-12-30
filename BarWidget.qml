@@ -7,9 +7,11 @@ import "Model.js" as Model
 
 // Net Speed Monitor
 //
-// Download comes first, upload second. Both sit in slots whose width is
-// measured once from the widest string the current settings can produce, so
-// a changing rate never moves the other reading or resizes the widget.
+// Download on the left, upload on the right in the horizontal layout; upload
+// above download in the vertical layout, as in Net Speed Monitor. Both sit in
+// slots whose width is measured once from the widest string the current
+// settings can produce, so a changing rate never moves the other reading or
+// resizes the widget.
 BarWidget {
   id: root
   moduleName: "io.github.benoiteirik.net-speed-monitor"
@@ -266,7 +268,7 @@ BarWidget {
         }
       }
 
-      // Download on top, upload below.
+      // Upload on top, download below, as in Net Speed Monitor.
       Item {
         id: stackedRows
         visible: root.stacked
@@ -274,8 +276,8 @@ BarWidget {
 
         Repeater {
           model: [
-            { glyph: "↓", value: root.rxText, rowY: root.rowPadding },
-            { glyph: "↑", value: root.txText, rowY: root.rowPadding + root.rowHeight }
+            { glyph: "↑", value: root.txText, rowY: root.rowPadding },
+            { glyph: "↓", value: root.rxText, rowY: root.rowPadding + root.rowHeight }
           ]
 
           delegate: Item {

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.benoiteirik.net-speed-monitor",
   "name": "Net Speed Monitor",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "Benoit Eirik",
   "license": "MIT",
   "description": "Live download and upload speed in the bar, with a fixed-width readout and a click-to-open settings card",
@@ -14,7 +14,7 @@
   },
   "barWidget": {
     "displayName": "Net Speed Monitor",
-    "description": "Shows download then upload in fixed slots so changing rates never move the readout. Click for layout, rate weight, refresh interval, bits or bytes, and decimal places.",
+    "description": "Shows download and upload rates in fixed slots so changing rates never move the readout. Click for layout, bold rates, refresh interval, bits or bytes, and decimal places.",
     "category": "Network",
     "aliases": [
       "network",
@@ -43,7 +43,7 @@
           "vertical"
         ],
         "defaultValue": "horizontal",
-        "description": "Horizontal puts download on the left and upload on the right. Vertical stacks download above upload. A vertical bar always uses its compact glyph."
+        "description": "Horizontal puts download on the left and upload on the right. Vertical stacks upload above download, as in Net Speed Monitor. A vertical bar always uses its compact glyph."
       },
       {
         "key": "bold",

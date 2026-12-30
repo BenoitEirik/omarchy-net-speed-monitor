@@ -1,6 +1,6 @@
 # Net Speed Monitor
 
-A bar plugin for Omarchy that displays live download and upload speeds. Download comes first, upload second, and the readout never changes width when the rates change.
+A bar plugin for Omarchy that displays live download and upload speeds. In the horizontal layout download comes first and upload second; the readout never changes width when the rates change.
 
 Inspired by the classic Net Speed Monitor for Windows by Florian Gilles.
 
@@ -8,13 +8,13 @@ Inspired by the classic Net Speed Monitor for Windows by Florian Gilles.
 
 | Horizontal layout (default) | Vertical layout |
 | --- | --- |
-| ![Horizontal readout: download 12.4 Mb/s, upload 1.2 Mb/s](docs/preview-horizontal.png) | ![Vertical readout: download 9.36 MB/s, upload 842.50 KB/s](docs/preview-vertical.png) |
+| ![Horizontal readout: download 12.4 Mb/s, upload 1.2 Mb/s](docs/preview-horizontal.png) | ![Vertical readout: upload 842.50 KB/s above download 9.36 MB/s](docs/preview-vertical.png) |
 
 The horizontal preview uses the default settings. The vertical preview uses the optional `KB/s` unit, two decimals and bold rates. Numbers and decimal separators follow the current Omarchy language.
 
 ## Features
 
-- Download first; upload to the right in the horizontal layout, or below in the vertical layout.
+- Download on the left and upload on the right in the horizontal layout; upload above download in the vertical layout, as in Net Speed Monitor.
 - Horizontal layout by default, vertical layout available in the settings card.
 - Optional bold rates: values, units and direction arrows turn bold together.
 - **Fixed width**: every arrow and value has a reserved slot, measured from the widest possible string for the current font, weight, language and settings. The width never depends on the displayed rates.
@@ -60,7 +60,7 @@ omarchy plugin remove io.github.benoiteirik.net-speed-monitor
 ```
 
 - In the **horizontal** layout, download is on the left and upload is on the right.
-- In the **vertical** layout, download is above and upload is below.
+- In the **vertical** layout, upload is above and download is below, as in Net Speed Monitor.
 - The layout setting controls the readout on a horizontal (top or bottom) bar.
 - On a vertical (left or right) bar, 28 px cannot fit both values, so the widget shows a speedometer glyph instead. Clicking the glyph still opens the settings.
 
